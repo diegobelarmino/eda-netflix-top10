@@ -1,0 +1,25 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+
+# Ambiente virtual
+.venv/
+venv/
+
+*.egg-info/
+
+# Dados gerados (o CSV de entrada é versionado em data/raw/)
+data/processed/
+reports/*.tmp
+
+# Ferramentas
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editores e sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
