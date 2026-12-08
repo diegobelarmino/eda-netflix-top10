@@ -1,5 +1,9 @@
 # EDA — Netflix Daily Top 10
 
+[![CI](https://github.com/diegobelarmino/eda-netflix-top10/actions/workflows/ci.yml/badge.svg)](https://github.com/diegobelarmino/eda-netflix-top10/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Análise exploratória **reprodutível** do dataset *Netflix Daily Top 10*: tipos de
 dados, período, tamanho, nulos e outliers — com o que a leitura rasa deixa passar.
 
