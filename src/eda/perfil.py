@@ -38,6 +38,8 @@ class Perfil:
 
 
 def perfil_geral(base: pd.DataFrame, colunas_originais: int = 10) -> Perfil:
+    # Medir a memória antes de qualquer operação que crie cache interno.
+    memoria_mb = round(base.memory_usage(deep=True).sum() / 1024**2, 2)
     linhas_por_dia = base.groupby("as_of").size().value_counts().to_dict()
 
     return Perfil(
@@ -49,7 +51,7 @@ def perfil_geral(base: pd.DataFrame, colunas_originais: int = 10) -> Perfil:
         dias=int(base["as_of"].nunique()),
         dias_esperados=len(pd.date_range(base["as_of"].min(), base["as_of"].max(), freq="D")),
         linhas_por_dia={int(k): int(v) for k, v in linhas_por_dia.items()},
-        memoria_mb=round(base.memory_usage(deep=True).sum() / 1024**2, 2),
+        memoria_mb=memoria_mb,
         por_tipo={str(k): int(v) for k, v in base["tipo"].value_counts().items()},
         exclusivos=int(base["exclusivo"].sum()),
         colunas_tipos={str(k): str(v) for k, v in base.dtypes.items()},

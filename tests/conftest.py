@@ -58,3 +58,34 @@ def csv_bruto(bruto, tmp_path):
     caminho = tmp_path / "netflix.csv"
     bruto.to_csv(caminho, index=False)
     return caminho
+
+
+@pytest.fixture
+def base_valida() -> pd.DataFrame:
+    """Base sintética completa: 10 posições por dia, contadores coerentes."""
+    linhas = []
+    for dia in pd.date_range("2020-04-01", periods=3):
+        for rank in range(1, 11):
+            dias = (dia - pd.Timestamp("2020-04-01")).days + 1
+            linhas.append(
+                [
+                    dia.date().isoformat(),
+                    str(rank),
+                    str(rank),
+                    "-" if dias == 1 else str(rank),
+                    f"Título {rank}",
+                    "TV Show",
+                    "Yes" if rank % 2 else None,
+                    "Jan 01, 2019",
+                    str(dias),
+                    str(dias * (11 - rank)),
+                ]
+            )
+    return pd.DataFrame(linhas, columns=COLUNAS_BRUTO)
+
+
+@pytest.fixture
+def csv_valido(base_valida, tmp_path):
+    caminho = tmp_path / "valido.csv"
+    base_valida.to_csv(caminho, index=False)
+    return caminho

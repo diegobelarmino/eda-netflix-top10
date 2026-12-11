@@ -7,6 +7,7 @@ aplica" (título que entrou agora no Top 10). Tratar isso na entrada evita que
 
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -152,3 +153,12 @@ def lacunas_de_data(base: pd.DataFrame) -> list[pd.Timestamp]:
     inicio, fim = base["as_of"].min(), base["as_of"].max()
     esperado = pd.date_range(inicio, fim, freq="D")
     return [dia for dia in esperado if dia not in set(base["as_of"])]
+
+
+def hash_arquivo(caminho: str | Path) -> str:
+    """SHA-256 do arquivo, para amarrar o relatório a uma versão exata da base."""
+    digest = hashlib.sha256()
+    with Path(caminho).open("rb") as arquivo:
+        for trecho in iter(lambda: arquivo.read(1 << 20), b""):
+            digest.update(trecho)
+    return digest.hexdigest()
