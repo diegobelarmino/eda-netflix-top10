@@ -579,7 +579,7 @@ def gerar_relatorio(
     adicionar(
         f"Foram {_num(int(meses['estreias'].sum()))} primeiras aparições em "
         f"{_num(len(meses))} meses, média de {_dec(media_estreias, 1)} por mês. O "
-        f"mês de {mes_mais_estreias['mes']:%m/%Y} teve o pico, com "
+        f"mês de {mes_mais_estreias['mes'].strftime('%m/%Y')} teve o pico, com "
         f"{_num(int(mes_mais_estreias['estreias']))} títulos novos."
     )
     adicionar(
@@ -593,7 +593,7 @@ def gerar_relatorio(
             ["Mês", "Primeiras aparições", "Títulos distintos", "Posições"],
             [
                 [
-                    f"{linha['mes']:%m/%Y}",
+                    linha["mes"].strftime("%m/%Y"),
                     _num(int(linha["estreias"])),
                     _num(int(linha["titulos"])),
                     _num(int(linha["slots"])),
